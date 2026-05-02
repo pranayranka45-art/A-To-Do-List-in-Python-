@@ -1,0 +1,190 @@
+#importing functions from Tkinter
+
+from tkinter import *
+
+#import messagebox from Tkinter
+
+from tkinter import messagebox
+
+#Add a list of tasks
+
+list_of_tasks=[]
+
+#Count the no. of tasks
+
+counter=1
+
+#A function for checking input errors
+#Empty input is given
+
+#Check whether the task is empty of not
+def input_error():
+    if enterTaskField.get() == "":
+        messagebox.showerror("Error", "Please enter a task")
+        return 0
+    return 1
+
+#Function for clearing the contents
+#Of Task numbers
+#Clear the content of the task
+
+def clear_taskNumberField():
+    taskNumberField.delete(0.0, "end")
+
+#Function for clearing the contents
+#of task number text field
+
+def clear_taskField():
+    enterTaskField.delete(0, "end")
+
+#A function for inserting content
+#from the task entry field to the text area
+
+def insertTask():
+    global counter
+
+    #Check for values
+
+    value=input_error()
+
+    #if error occurs then return 0
+
+    if value==0:
+        return
+
+    #get the task string value
+    #with a new line
+
+    content=enterTaskField.get() + "\n"
+
+    #store task in the list
+    list_of_tasks.append(content)
+
+    #insert content of the task entry field to the text area
+    #add task list one by one
+
+    TextArea.insert('end -1 chars', "[" +str(counter)+"]"+ content)
+
+    #incremented
+    counter+=1
+
+    #function calling for deleting the content
+
+    clear_taskField()
+
+#A function for deleting a specific content
+
+def deleteTask():
+    global counter
+
+    #handling the empty task occur
+
+    if len(list_of_tasks)==0:
+        messagebox.showerror("No list")
+        return
+
+    #get the task number that is required to be deleted
+
+    number=taskNumberField.get(1.0,"end")
+
+    #checking for the input error when
+    #empty input in the task number field
+
+    if number=="":
+        messagebox.showerror("Input Error")
+        return
+    else:
+        task_no=int(number)
+
+    #function calling to delete the content of the task number field
+
+    clear_taskNumberField()
+
+    #delete specified task from the list
+
+    list_of_tasks.pop(task_no-1)
+
+    #decrement
+
+    counter-=1
+
+    #whole content of text area widget is deleted
+    TextArea.delete(1.0, END)
+
+    #Loop iteration for the tasks
+    for i in range(len(list_of_tasks)):
+        TextArea.insert('end -1 chars', "["+ str(i+1)+"]"+ list_of_tasks[i])
+
+
+#Execution code
+
+if __name__ == "__main__":
+    gui=Tk()
+    gui.title("To-Do List")
+    gui.configure(background="black")
+    gui.geometry("500x1000")
+
+    #create a label to enter your task
+
+    enterTask=Label(gui,text="Enter Your Task", bg="black")
+
+    #create a text entry box
+    #for typing your tasks
+
+    enterTaskField = Entry(gui)
+
+    #create a GUI
+    #create a submit button and place the root window
+    #when the user presses the button the command or function affiliated to that button is executed
+
+    Submit=Button(gui,text="Submit",bg="white",fg="black",command=insertTask)
+
+    #create a text area for the root
+    #add a font, source code
+    #textarea is for writing your content
+    TextArea=Text(gui, height=20, width=40, font="roboto")
+
+    #create a label : Delete a task
+
+    taskNumber=Label(gui,text="Delete a task", bg="white")
+    taskNumberField = Text(gui, height=1, width=2, font="roboto")
+
+    #create a Delete button so that it becomes easy for the user to delete a particular task
+
+    delete=Button(gui,text="Delete",bg="black",fg="white",command=deleteTask)
+
+    #create an exit button so that once the user clicks on it
+    #it should redirect the user and the app should close
+
+    Exit=Button(gui,text="Exit",bg="black",fg="white",command=exit)
+
+    #grids so that the interface is structured well
+    #in a table
+    enterTask.grid(row=0,column=2)
+
+    #ipadx attributed set the entry box horizontal size
+    enterTaskField.grid(row=0,column=2,ipadx=50)
+
+    Submit.grid(row=2,column=2)
+
+    #Padx attributed provides x-axis margin
+    #from the root window to the widget
+    TextArea.grid(row=3,column=2,padx=10, sticky=W)
+
+    taskNumber.grid(row=4,column=2,pady=5)
+    taskNumberField.grid(row=5,column=2)
+
+    #pady attributed provides y-axis margin
+    #from the root window to the widget
+    delete.grid(row=6,column=2,pady=5)
+
+    Exit.grid(row=7,column=2)
+
+    #execute GUI
+    gui.mainloop()
+
+
+
+
+
+
